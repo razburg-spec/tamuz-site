@@ -386,6 +386,14 @@ h1, h2, h3, .sec-h, .cta-h, .sub-h { font-weight: 200; letter-spacing: -.005em; 
 .vq-set figcaption { display: none; }
 @keyframes vq { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 .pf-mobile { display: none; }
+.pod-wall { display: grid; grid-template-columns: repeat(10, 1fr); gap: .5rem; margin-top: 1.6rem; }
+.pod-wall .pod figcaption { display: none; }
+.pod-wall .pod img, .pod-wall .pod-ph { border-radius: 0; }
+@media (max-width: 1000px) { .pod-wall { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 560px) { .pod-wall { grid-template-columns: repeat(4, 1fr); gap: .35rem; } }
+.pod-n { color: var(--amber); }
+.pod-count { margin: .2rem 0 .9rem; color: var(--muted); }
+.pod-count b { color: var(--ink); font-size: 1.6em; font-weight: 500; margin-inline-end: .25em; }
 @media (max-width: 1000px) {
   .pf-wrap { grid-template-columns: 1fr; } .vq { display: none; }
   .pf-mobile { display: block; margin-top: 2.5rem; } .pf-mobile .mq { margin-top: 1.2rem; }
