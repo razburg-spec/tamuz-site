@@ -185,7 +185,7 @@ def hub_page(slug):
 </div>
 </section>
 <section class="block alt pod-all" aria-labelledby="pod-all-h"><div class="wrap">
-  <div class="sh"><h2 class="sec-h" id="pod-all-h"><span class="pod-n">{len(PODCASTS)}</span> פודקאסטים הוקלטו אצלנו</h2></div>
+  <div class="sh"><h2 class="sec-h" id="pod-all-h"><span class="pod-n">{len(PODCASTS)}</span> פודקאסטים שונים שביקרו אצלנו</h2></div>
   <p class="muted narrowp">חלק מהעבודות שלנו: עסקים, חברות וארגונים, יזמים, אנשי מקצוע ויוצרים. לחיצה על לוגו פותחת את הפודקאסט.</p>
   <div class="pod-wall">{pods()}</div>
 </div></section>""" + cta_band(slug)
@@ -225,7 +225,7 @@ def home():
     worlds = ""
     for n, (top, ph, items, kind) in enumerate(WORLDS):
         _, he, en, _ = SECTION_OF[top]
-        extra = {"covers": marquee(covers(), "covers-mq", 90), "pods": f'<p class="pod-count"><b>{len(PODCASTS)}</b> פודקאסטים הוקלטו אצלנו</p>' + marquee(pods(), "pods-2row", 120), "lead": f'<p class="lead">{INTRO[top]}</p>'}[kind]
+        extra = {"covers": marquee(covers(), "covers-mq", 90), "pods": f'<p class="pod-count"><b>{len(PODCASTS)}</b> פודקאסטים שונים שביקרו אצלנו</p>' + marquee(pods(), "pods-2row", 120), "lead": f'<p class="lead">{INTRO[top]}</p>'}[kind]
         worlds += f"""<section class="world{" flip" if n % 2 else ""}"><a class="w-ph" href="{link(top)}" style="--img:url('{G(ph)}')" aria-label="{he}"></a>
   <div class="w-tx"><h2>{he}</h2><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{extra}<a class="more" href="{link(top)}">{he} בתמוז <span aria-hidden="true">←</span></a></div></section>"""
     return f"""<header class="hero"><div class="h-fade" aria-hidden="true">{col}</div>
