@@ -1,6 +1,7 @@
 from content_b import *
 
 PODCASTS_NEW = [
+    ('קוד הבריאות – מיכאל אסף', '/img/pods/kod-habriut.jpg', 'https://open.spotify.com/show/033HhDTRU513S5MY3KQkZW'),
     ('תלם – קרן ברל כצנלסון', '/img/pods/telem.jpg', 'https://open.spotify.com/show/04D6uHpccMWelQqrBi88Zl'),
     ('אנשי הקשב – ד״ר שירלי הרשקו', '/img/pods/anshei-hakeshev.jpg', 'https://open.spotify.com/show/6zRA1pTAUakN0kHkwjcG9G'),
     ('משקיעים בקשר – רמי ודפנה', '/img/pods/mashkeem-bakesher.jpg', 'https://podcasts.apple.com/il/podcast/id1785701903'),
