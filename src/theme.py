@@ -82,17 +82,27 @@ def form(fid, path=None):
     sel = f'<label for="{fid}-tp">במה מדובר?<select id="{fid}-tp" name="topic" data-topic>{opts}</select></label>\n  '
     return base.replace(f'<label for="{fid}-msg">', sel + f'<label for="{fid}-msg">', 1)
 
-def cv_fig(c, a, t, cls="cv"):
+def cv_fig(c, a, t, cls="cv", thumb=False):
     # No visible caption (Raz 11-28); the cover links to the release (Spotify, else YouTube/Bandcamp).
     label = html.escape(f"{a} – {t}" if t else a)
-    img = f'<img src="/img/{c}.jpg" alt="{label}" loading="lazy" width="360" height="360">'
+    if thumb:  # small 240px WebP copy (img/cvs/) for the homepage strip, where covers show at 118px
+        img = f'<img src="/img/cvs/{c.split("/")[-1]}.webp" alt="{label}" loading="lazy" decoding="async" width="240" height="240">'
+    else:
+        img = f'<img src="/img/{c}.jpg" alt="{label}" loading="lazy" width="360" height="360">'
     u = CREDIT_LINKS.get(c)
     if u:
         img = f'<a href="{html.escape(u)}" target="_blank" rel="noopener" title="{label}">{img}</a>'
     return f'<figure class="{cls}">{img}</figure>'
 
-def covers(n=None):
-    return "".join(cv_fig(*x) for x in (COVERS[:n] if n else COVERS))
+def covers(n=None, thumb=False):
+    return "".join(cv_fig(*x, thumb=thumb) for x in (COVERS[:n] if n else COVERS))
+
+# Homepage strips: the covers move at the same speed (px/s) as the podcast logos (Raz 12-04).
+# Pods: 2 rows, 112px columns + 8px gap, 120s per set. Covers: 118px + 8px gap.
+POD_SECS = 120
+def covers_secs():
+    pod_speed = ((len(PODCASTS) + 1) // 2) * 120 / POD_SECS
+    return round(len(COVERS) * 126 / pod_speed)
 
 def covers_grid():
     """Works page grid: on desktop a mixed-size collage (2x2 production covers) with a straight bottom edge."""
@@ -225,7 +235,7 @@ def home():
     worlds = ""
     for n, (top, ph, items, kind) in enumerate(WORLDS):
         _, he, en, _ = SECTION_OF[top]
-        extra = {"covers": marquee(covers(), "covers-mq", 90), "pods": f'<p class="pod-count"><b>{len(PODCASTS)}</b> פודקאסטים שונים שביקרו אצלנו</p>' + marquee(pods(), "pods-2row", 120), "lead": f'<p class="lead">{INTRO[top]}</p>'}[kind]
+        extra = {"covers": marquee(covers(thumb=True), "covers-mq", covers_secs()), "pods": f'<p class="pod-count"><b>{len(PODCASTS)}</b> פודקאסטים שונים שביקרו אצלנו</p>' + marquee(pods(), "pods-2row", POD_SECS), "lead": f'<p class="lead">{INTRO[top]}</p>'}[kind]
         worlds += f"""<section class="world{" flip" if n % 2 else ""}"><a class="w-ph" href="{link(top)}" style="--img:url('{G(ph)}')" aria-label="{he}"></a>
   <div class="w-tx"><h2>{he}</h2><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{extra}<a class="more" href="{link(top)}">{he} בתמוז <span aria-hidden="true">←</span></a></div></section>"""
     return f"""<header class="hero"><div class="h-fade" aria-hidden="true">{col}</div>
