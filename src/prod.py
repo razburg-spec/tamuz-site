@@ -67,7 +67,9 @@ def head(path, title, desc, img, og_type="website", extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css">
 {extra}'''.rstrip()
 
@@ -159,7 +161,7 @@ def main(outdir):
     css = re.search(r"<style>\n(.*?)</style>\n", tpl, re.S)
     tpl = tpl.replace(css.group(0), "")
     open(os.path.join(outdir, "site.css"), "w", encoding="utf-8").write(css.group(1) + open("extra.css", encoding="utf-8").read())
-    shutil.copy("site.js", outdir); shutil.copy("favicon.svg", outdir)
+    shutil.copy("site.js", outdir); shutil.copy("favicon.svg", outdir); shutil.copy("favicon.ico", outdir); shutil.copy("apple-touch-icon.png", outdir)
     shutil.copytree("img", os.path.join(outdir, "img"))
     nav_html = build.nav()
     written = []
@@ -187,7 +189,7 @@ def main(outdir):
 
     nf = build.page_hero(dict(title="העמוד לא נמצא", img=None), "") + '<div class="wrap narrow prose"><p>ייתכן שהכתובת השתנתה. אפשר לחזור <a href="/">לעמוד הבית</a> או <a href="/contact">ליצור קשר</a>.</p></div>'
     open(os.path.join(outdir, "404.html"), "w", encoding="utf-8").write(
-        page(tpl, "404", '<title>העמוד לא נמצא | Tamuz Studios</title>\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/site.css">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">', nf, nav_html))
+        page(tpl, "404", '<title>העמוד לא נמצא | Tamuz Studios</title>\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/site.css">\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">', nf, nav_html))
 
     today = datetime.now().strftime("%Y-%m-%d")
     urls = "".join(f"<url><loc>{url(p)}</loc><lastmod>{today}</lastmod></url>\n" for p in written)
